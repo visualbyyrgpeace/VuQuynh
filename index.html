@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="./logo.png">
+<link rel="preload" as="image" type="image/webp" href="./hero-mobile.webp" media="(max-width:899px), (max-aspect-ratio:5/4)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="./hero-1280.webp 1280w, ./hero-1920.webp 1920w, ./hero-2560.webp 2560w" imagesizes="100vw" media="(min-width:900px) and (min-aspect-ratio:5/4)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:'SVN-Darleston';src:url('./SVN-Darleston.woff2') format('woff2');font-display:swap}
@@ -56,17 +58,40 @@ section{padding:clamp(72px,11vw,120px) 24px;scroll-margin-top:56px}
 .nav a:hover,.nav a.on{opacity:1}.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
 
 /* HERO */
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 90px;position:relative;overflow:hidden;color:var(--cream-50);
+.hero{min-height:100svh;display:flex;position:relative;overflow:hidden;color:var(--cream-50);padding:0;
   background:radial-gradient(70% 45% at 50% 0,rgba(226,204,155,.14),transparent 70%),linear-gradient(180deg,#2e4c3d,var(--pine-950))}
-.hero>*{position:relative}
-.hero>*:not(.cue){opacity:0;animation:rise 1.1s var(--ease) forwards}
-.hero-eyebrow{font:400 clamp(22px,3.4vw,28px) var(--script);color:var(--gold-300);margin:0 0 18px;animation-delay:.15s!important}
-.hero-logo{width:min(70vw,520px);animation-delay:.35s!important}
-.hero-logo img{width:100%;height:auto}
-.hero-date{margin:34px 0 4px;font-size:clamp(19px,2.6vw,24px);letter-spacing:.24em;color:var(--cream-200);animation-delay:.6s!important}
-.hero-place{margin:0 0 44px;font-size:clamp(17px,2vw,19px);color:var(--cream-200);animation-delay:.75s!important}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(64px,96px));gap:clamp(4px,3vw,28px);animation-delay:.95s!important}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.js .hero-bg img{opacity:0;transition:opacity .8s ease}.js .hero-bg img.ok{opacity:1}
+/* Lớp phủ xanh thông: đậm ở trên/dưới (nơi có chữ), nhạt ở giữa (nơi có mặt cô dâu chú rể) */
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,30,.62) 0%,rgba(22,38,30,.34) 24%,rgba(22,38,30,.08) 36%,rgba(22,38,30,.10) 56%,rgba(16,28,22,.62) 74%,rgba(16,28,22,.88) 100%)}
+.hero-inner{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;
+  padding:calc(66px + env(safe-area-inset-top)) 24px calc(84px + env(safe-area-inset-bottom));text-shadow:0 1px 14px rgba(12,22,17,.55)}
+.hero-top,.hero-bottom{display:flex;flex-direction:column;align-items:center}
+.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:0;animation:rise 1.1s var(--ease) forwards}
+.hero-eyebrow{font:400 clamp(20px,5.2vw,26px) var(--script);color:var(--gold-300);margin:0 0 4px;animation-delay:.15s!important}
+.hero-logo{width:min(58vw,280px);animation-delay:.35s!important}
+.hero-logo img{width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(12,22,17,.6))}
+.hero-date{margin:0 0 2px;font-size:clamp(19px,5.4vw,24px);letter-spacing:.24em;color:var(--cream-50);animation-delay:.6s!important}
+.hero-place{margin:0 0 26px;font-size:clamp(16px,4.2vw,19px);color:var(--cream-50);animation-delay:.75s!important}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(60px,92px));gap:clamp(4px,3vw,24px);animation-delay:.95s!important}
 .countdown div{text-align:center}
+@media(max-height:700px) and (max-width:899px){.hero-logo{width:min(46vw,210px)}.hero-place{margin-bottom:16px}.hero-inner{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+/* Màn hình ngang (laptop / PC / iPad ngang): ảnh bên phải, chữ nằm cột trái, không đè lên cặp đôi */
+@media(min-width:900px) and (min-aspect-ratio:5/4){
+  .hero-bg img{object-position:15% 30%}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(18,32,25,.82) 0%,rgba(18,32,25,.58) 22%,rgba(18,32,25,.12) 40%,transparent 55%),linear-gradient(180deg,rgba(18,32,25,.35) 0%,transparent 22%,transparent 80%,rgba(18,32,25,.4) 100%)}
+  .hero-inner{justify-content:center;align-items:flex-start;text-align:left;padding:96px 0 64px 4.5vw}
+  .hero-top,.hero-bottom{align-items:flex-start;width:min(25.5vw,480px)}
+  .hero-eyebrow{font-size:clamp(22px,2.2vw,30px);margin-bottom:8px}
+  .hero-logo{width:100%}
+  .hero-date{margin:30px 0 4px;font-size:clamp(18px,1.6vw,24px)}
+  .hero-place{margin-bottom:34px;font-size:clamp(15px,1.2vw,19px)}
+  .countdown{gap:clamp(6px,1vw,20px);grid-template-columns:repeat(4,minmax(56px,84px))}
+  .countdown div{text-align:left}
+  .cue{display:none}
+}
 .num{display:block;font-size:clamp(30px,6vw,46px);line-height:1.1;font-variant-numeric:tabular-nums}
 .lbl{display:block;margin-top:6px;font-size:13px;letter-spacing:.14em;color:var(--gold-300)}
 .cue{position:absolute;bottom:20px;left:50%;width:1px;height:44px;background:linear-gradient(var(--gold-300),transparent);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
@@ -190,7 +215,7 @@ footer small{font-size:14px;color:rgba(38,51,43,.6)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js .reveal{opacity:1;transform:none}.hero>*:not(.cue){opacity:1}
+  .js .reveal{opacity:1;transform:none}.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:1}.js .hero-bg img{transition:none}
 }
 </style>
 </head>
@@ -210,15 +235,25 @@ footer small{font-size:14px;color:rgba(38,51,43,.6)}
 </nav>
 
 <header class="hero" id="home">
-  <p class="hero-eyebrow">Chúng tôi kết hôn</p>
-  <div class="hero-logo"><img src="./logo.png" alt="Vũ Nguyễn &amp; Như Quỳnh"></div>
-  <p class="hero-date">15 . 01 . 2027</p>
-  <p class="hero-place">Trung Hưng, Cát Tiên 3, Lâm Đồng</p>
-  <div class="countdown" aria-label="Đếm ngược đến ngày cưới">
-    <div><span class="num" id="cd-d">00</span><span class="lbl">Ngày</span></div>
-    <div><span class="num" id="cd-h">00</span><span class="lbl">Giờ</span></div>
-    <div><span class="num" id="cd-m">00</span><span class="lbl">Phút</span></div>
-    <div><span class="num" id="cd-s">00</span><span class="lbl">Giây</span></div>
+  <picture class="hero-bg" aria-hidden="true">
+    <source media="(max-width:899px), (max-aspect-ratio:5/4)" srcset="./hero-mobile.webp" type="image/webp">
+    <img src="./hero-1920.webp" srcset="./hero-1280.webp 1280w, ./hero-1920.webp 1920w, ./hero-2560.webp 2560w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" onload="this.classList.add('ok')">
+  </picture>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <p class="hero-eyebrow">Chúng tôi kết hôn</p>
+      <div class="hero-logo"><img src="./logo.png" alt="Vũ Nguyễn &amp; Như Quỳnh"></div>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-date">15 . 01 . 2027</p>
+      <p class="hero-place">Trung Hưng, Cát Tiên 3, Lâm Đồng</p>
+      <div class="countdown" aria-label="Đếm ngược đến ngày cưới">
+        <div><span class="num" id="cd-d">00</span><span class="lbl">Ngày</span></div>
+        <div><span class="num" id="cd-h">00</span><span class="lbl">Giờ</span></div>
+        <div><span class="num" id="cd-m">00</span><span class="lbl">Phút</span></div>
+        <div><span class="num" id="cd-s">00</span><span class="lbl">Giây</span></div>
+      </div>
+    </div>
   </div>
   <span class="cue" aria-hidden="true"></span>
 </header>
@@ -289,7 +324,7 @@ footer small{font-size:14px;color:rgba(38,51,43,.6)}
   <small>Made with love for our wedding day</small>
 </footer>
 
-<audio id="bgm" src="./audio01.mp3" loop preload="auto" playsinline></audio>
+<audio id="bgm" src="./audio01.mp3" loop preload="metadata" playsinline></audio>
 <div class="music">
   <button class="mbtn muted" id="musicBtn" type="button" aria-label="Bật/tắt nhạc">
     <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
