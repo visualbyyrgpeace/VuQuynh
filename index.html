@@ -380,7 +380,9 @@ tick(); setInterval(tick, 1000);
 (() => {
   const intro = $('intro'), nameIn = $('introName'), main = $('fullName');
   const setGuest = n => document.querySelectorAll('.guest').forEach(g => g.textContent = (n || '').trim() || 'bạn');
-  let pre = new URLSearchParams(location.search).get('ten') || '';
+  const q = new URLSearchParams(location.search);
+  let pre = (q.get('ten') || '').replace(/[-_+]+/g, ' ').trim().replace(/(^|\s)\p{L}/gu, c => c.toUpperCase());
+  if (q.has('p')) history.replaceState(null, '', location.pathname + encodeURIComponent(q.get('ten')) + location.hash);   // hiện lại link đẹp /linh
   try { pre = pre || localStorage.getItem('guestName') || ''; } catch(e){}
   pre = pre.trim().slice(0, 60);
   if (pre){ nameIn.value = main.value = pre; setGuest(pre); }

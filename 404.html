@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời cưới Vũ &amp; Quỳnh</title>
+<script>
+// /VuQuynh/linh  ->  /VuQuynh/?ten=linh&p=1
+(function () {
+  var parts = location.pathname.split('/').filter(Boolean);
+  var name = parts.pop() || '';
+  try { name = decodeURIComponent(name); } catch (e) {}
+  var base = '/' + (parts.length ? parts.join('/') + '/' : '');
+  location.replace(base + '?ten=' + encodeURIComponent(name) + '&p=1');
+})();
+</script>
+</head>
+<body></body>
+</html>
