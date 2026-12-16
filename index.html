@@ -604,14 +604,14 @@ tick(); setInterval(tick, 1000);
   ];
   let n = 0, last = -1, timer;
   const pick = len => { let k; do k = Math.random() * len | 0; while (k === last); return last = k; };
-  [1,2,3,4,5].forEach(k => { new Image().src = './sticker' + k + '.webp'; });
+  Array.from({length:13}, (_, i) => i + 1).forEach(k => { new Image().src = './sticker' + k + '.webp'; });
   function show(){
     timer = setTimeout(show, 7000 + Math.random() * 3000);
     if (document.hidden || document.getElementById('intro') || document.querySelector('.lb.open')) return;
     const [pos, x, y] = spots[pick(spots.length)];
     el.getAnimations().forEach(a => a.cancel());
     Object.assign(el.style, {left:'', right:'', top:'', bottom:''}, pos);
-    el.src = './sticker' + (n % 5 + 1) + '.webp';
+    el.src = './sticker' + (n % 13 + 1) + '.webp';
     el.animate(moves[n % moves.length](x, y), {duration:5000, easing:'ease-in-out', fill:'both'});
     n++;
   }
