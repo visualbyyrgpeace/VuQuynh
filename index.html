@@ -574,26 +574,48 @@ tick(); setInterval(tick, 1000);
 })();
 </script>
 <style>
-.sticker{position:fixed;z-index:90;height:clamp(92px,15vh,140px);width:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(13,33,73,.25));transform-origin:50% 100%}
-.sticker.l{left:4px;bottom:18px;--from:-120%;--tilt:6deg}
-.sticker.r{right:4px;bottom:104px;--from:120%;--tilt:-6deg}
-.sticker.show{animation:peek 5s cubic-bezier(.34,1.4,.64,1) both}
-@keyframes peek{0%{opacity:0;transform:translateX(var(--from)) rotate(0)}14%{opacity:1;transform:translateX(0) rotate(var(--tilt))}30%{transform:translateY(-10px) rotate(calc(var(--tilt)*-1))}46%{transform:translateY(0) rotate(var(--tilt))}62%{transform:translateY(-6px) rotate(0)}84%{opacity:1;transform:translateX(0) rotate(var(--tilt))}100%{opacity:0;transform:translateX(var(--from)) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.sticker{display:none}}
+.sticker{position:fixed;z-index:90;height:clamp(110px,18vh,170px);width:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(13,33,73,.25));will-change:transform,opacity}
+@media(max-width:640px){.sticker{height:clamp(72px,12vh,100px)}}
 </style>
 <img class="sticker" id="sticker" alt="" aria-hidden="true">
 <script>
-/* sticker thay phiên ló ra hai bên */
+/* sticker: đổi hình, vị trí và kiểu chuyển động */
 (() => {
-  const el = document.getElementById('sticker'); let i = 0;
-  function next(){
+  const el = document.getElementById('sticker');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return;
+  const top = 'calc(84px + env(safe-area-inset-top, 0px))', low = 'calc(14px + env(safe-area-inset-bottom, 0px))';
+  const spots = [   // [vị trí, hướng đi vào X, Y]
+    [{left:'4px', bottom:low}, -1, 0], [{right:'4px', top:'42%'}, 1, 0], [{left:'4px', top}, -1, 0],
+    [{right:'4px', bottom:'110px'}, 1, 0], [{left:'4px', top:'50%'}, -1, 0], [{right:'6px', top}, 1, 0],
+    [{left:'22%', bottom:'0px'}, 0, 1]
+  ];
+  const f = (x, y, r = 0, s = 1, o = 1) => ({transform:`translate(${x},${y}) rotate(${r}deg) scale(${s})`, opacity:o});
+  const moves = [
+    // trượt vào rồi lắc
+    (x, y) => [f(x*130+'%', y*120+'%', 0, 1, 0), f(0,0,8), f(0,0,-7), f(0,0,6), f(0,0,-3), f(x*130+'%', y*120+'%', 0, 1, 0)],
+    // bật ra
+    () => [f(0,0,-20,0,0), f(0,0,6,1.18), f(0,0,-3,.95), f(0,0,0,1), f(0,0,0,1.06), f(0,0,20,0,0)],
+    // nhảy tưng tưng
+    (x, y) => [f(x*130+'%', y*120+'%', 0, 1, 0), f(0,0), f(0,'-22%'), f(0,0), f(0,'-12%'), f(0,0), f(x*130+'%', y*120+'%', 0, 1, 0)],
+    // bay lơ lửng
+    () => [f(0,'60%',-6,.8,0), f(0,'10%',5), f(0,'-12%',-5), f(0,'4%',5), f(0,'-10%',-4), f(0,'-70%',8,.9,0)],
+    // lăn vào
+    x => { const d = x || -1; return [f(d*180+'%',0,d*360,.8,0), f(0,0,0), f(0,0,d*-8), f(0,0,d*5), f(0,0,0), f(d*180+'%',0,d*360,.8,0)]; }
+  ];
+  let n = 0, last = -1, timer;
+  const pick = len => { let k; do k = Math.random() * len | 0; while (k === last); return last = k; };
+  [1,2,3,4,5].forEach(k => { new Image().src = './sticker' + k + '.webp'; });
+  function show(){
+    timer = setTimeout(show, 7000 + Math.random() * 3000);
     if (document.hidden || document.getElementById('intro') || document.querySelector('.lb.open')) return;
-    el.className = 'sticker ' + (i % 2 ? 'r' : 'l');
-    el.onload = () => { void el.offsetWidth; el.classList.add('show'); };
-    el.src = './sticker' + (i % 5 + 1) + '.webp';
-    i++;
+    const [pos, x, y] = spots[pick(spots.length)];
+    el.getAnimations().forEach(a => a.cancel());
+    Object.assign(el.style, {left:'', right:'', top:'', bottom:''}, pos);
+    el.src = './sticker' + (n % 5 + 1) + '.webp';
+    el.animate(moves[n % moves.length](x, y), {duration:5000, easing:'ease-in-out', fill:'both'});
+    n++;
   }
-  setTimeout(next, 3000); setInterval(next, 8000);
+  timer = setTimeout(show, 2500);
 })();
 </script>
 </body>
