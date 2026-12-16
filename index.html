@@ -474,18 +474,17 @@ tick(); setInterval(tick, 1000);
 (() => {
   const BASE = 'https://i.postimg.cc/';
   const LINKS = [   // thêm/bớt dòng tuỳ ý (link đầy đủ cũng dùng được)
-    '8c7cRcJV/64C4FAF5-9030-407C-9191-C88A5F09D638.jpg','vT4TrT1p/737B1357-4FBF-42B1-8153-2DD0B9E5FE36.jpg',
-    'Y0v0604T/9C9B2A72-8EFA-47A3-9EB2-A412D2FCEBA4.jpg','NMf50pQj/IMG-0049.jpg','LX6nsNm4/IMG-0086.jpg',
-    'TwYpPCTR/IMG-0544.jpg','L5GXNSL6/IMG-0583.jpg','QtxHM0jj/IMG-0722.jpg','NFZMptmg/IMG-0888.jpg',
-    'qqNqsqhR/IMG-0914.jpg','C591m0k1/IMG-1136.png','Jn4GhPRM/IMG-1506.jpg','pTGy5zdf/IMG-1558.jpg',
-    'V6LdNDzQ/IMG-1632.jpg','T1K1V1L6/IMG-1782.jpg','FRs7KDN2/IMG-2733.jpg','268V52rs/IMG-2962.jpg',
-    '1zK8PL1s/IMG-3243.jpg','0NCzxLRB/IMG-3782.jpg','j2D2H2W8/IMG-4389.jpg','1X8XGXgC/IMG-4411.jpg',
-    '431YZrk0/IMG-4667-(1).jpg','tJsJ3J1z/IMG-5270.jpg','brZrxrGT/IMG-5493.jpg','MTPXfVG3/IMG-6288.jpg',
-    'nzRM9BLR/IMG-6313.jpg','85KsfMCm/IMG-7473.jpg','76sbJ0LT/IMG-8007.jpg','hjyhQTGX/IMG-9078.jpg',
-    'fL2kSmby/IMG-9083.jpg','MTKvGdz1/IMG-9140.jpg','W3bh4Xsq/IMG-9174.jpg','hjPfGpKh/IMG-9996.jpg'
+    'jWmgZMXx/1.jpg','64NHNTgS/10.jpg','p5t0ty4S/11.jpg','D4KCKmH6/12.jpg',
+    'F1jWVgk3/13.jpg','Z0r7xFvH/14.jpg','qg8bxX6j/15.jpg','z3ntFSR1/16.jpg',
+    'YhMXnG1K/17.jpg','0bPtWMpx/18.jpg','QHh649px/19.jpg','mz9dq7X7/2.jpg',
+    'ykjLw1Pd/20.jpg','Wh85QNn5/21.jpg','fJC86zKj/22.jpg','6ycMDW0c/23.jpg',
+    'Mv59h6D4/24.jpg','LJsxScCQ/25.jpg','bZvmP7V8/26.jpg','XrvsWR1b/27.jpg',
+    'TKHC3tB6/28.jpg','nXw0h3NH/29.jpg','62ZHSCjq/3.jpg','w1b0jwnh/30.jpg',
+    'tsm24B8t/31.jpg','d7knk8Kd/31.jpg','ZBNfg67R/4.jpg','2bWHJncF/4.jpg',
+    'xNSsSqhR/6.jpg','234c7FLd/7.jpg','jnQMqtrr/8.jpg','1VcvRs1b/9.jpg'
   ];
   const TITLE = 'Vũ & Quỳnh', TAG = '12 . 01 . 2027', AUTOPLAY_MS = 3200;
-  const OVERRIDE = {0:{title:'Hồ Tây', tag:'08 . 04 . 2023'}};   // riêng cho từng ảnh (số thứ tự từ 0)
+  const OVERRIDE = {};   // riêng cho từng ảnh (số thứ tự từ 0)
 
   const photos = LINKS.map((s, i) => ({src:/^https?:/.test(s) ? s : BASE + s, title:TITLE, tag:TAG, ...OVERRIDE[i]}));
   const deck = $('deck'), wrap = $('deckWrap'), sec = $('album'), lb = $('lb'), lbImg = $('lbImg');
