@@ -573,5 +573,28 @@ tick(); setInterval(tick, 1000);
   render(0);
 })();
 </script>
+<style>
+.sticker{position:fixed;z-index:90;height:clamp(92px,15vh,140px);width:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(13,33,73,.25));transform-origin:50% 100%}
+.sticker.l{left:4px;bottom:18px;--from:-120%;--tilt:6deg}
+.sticker.r{right:4px;bottom:104px;--from:120%;--tilt:-6deg}
+.sticker.show{animation:peek 5s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes peek{0%{opacity:0;transform:translateX(var(--from)) rotate(0)}14%{opacity:1;transform:translateX(0) rotate(var(--tilt))}30%{transform:translateY(-10px) rotate(calc(var(--tilt)*-1))}46%{transform:translateY(0) rotate(var(--tilt))}62%{transform:translateY(-6px) rotate(0)}84%{opacity:1;transform:translateX(0) rotate(var(--tilt))}100%{opacity:0;transform:translateX(var(--from)) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.sticker{display:none}}
+</style>
+<img class="sticker" id="sticker" alt="" aria-hidden="true">
+<script>
+/* sticker thay phiên ló ra hai bên */
+(() => {
+  const el = document.getElementById('sticker'); let i = 0;
+  function next(){
+    if (document.hidden || document.getElementById('intro') || document.querySelector('.lb.open')) return;
+    el.className = 'sticker ' + (i % 2 ? 'r' : 'l');
+    el.onload = () => { void el.offsetWidth; el.classList.add('show'); };
+    el.src = './sticker' + (i % 5 + 1) + '.webp';
+    i++;
+  }
+  setTimeout(next, 3000); setInterval(next, 8000);
+})();
+</script>
 </body>
 </html>
