@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="./favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="./logo.png">
 <link rel="preload" as="image" type="image/webp" href="./hero-mobile.webp" media="(max-width:899px), (max-aspect-ratio:5/4)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" imagesrcset="./hero-1280.webp 1280w, ./hero-1920.webp 1920w, ./hero-2560.webp 2560w" imagesizes="100vw" media="(min-width:900px) and (min-aspect-ratio:5/4)" fetchpriority="high">
@@ -218,10 +218,9 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
   .js .reveal{opacity:1;transform:none}.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:1}.js .hero-bg img{transition:none}
 }
 /* nền chuyển động + sao băng */
-.album{background:linear-gradient(180deg,#f1f6fd 0%,transparent 22%,transparent 78%,#f1f6fd 100%),linear-gradient(115deg,#f1f6fd,#dbeafd 25%,#f6faff 45%,#d3e6fc 68%,#f1f6fd 88%);background-size:100% 100%,300% 100%;animation:silk 16s ease-in-out infinite alternate}
-.album::before{inset:0;background:radial-gradient(closest-side,rgba(143,190,245,.42),rgba(143,190,245,.16) 55%,transparent),radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.35) 55%,transparent),radial-gradient(closest-side,rgba(160,208,248,.38),rgba(160,208,248,.14) 55%,transparent);background-repeat:no-repeat;background-size:80% 70%,65% 60%,85% 75%;background-position:0% 30%,70% 45%,100% 80%;animation:glow 20s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
-@keyframes silk{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
-@keyframes glow{0%{background-position:0% 30%,70% 45%,100% 80%}50%{background-position:60% 55%,20% 30%,40% 65%}100%{background-position:100% 40%,45% 70%,0% 75%}}
+.album{background:var(--cream-100)}
+.album::before{inset:-10%;background:radial-gradient(40% 36% at 26% 38%,rgba(143,190,245,.36),transparent),radial-gradient(34% 32% at 68% 48%,rgba(255,255,255,.95),transparent),radial-gradient(42% 38% at 76% 66%,rgba(160,208,248,.34),transparent);animation:glow 20s ease-in-out infinite alternate}
+@keyframes glow{from{transform:translate3d(-6%,-3%,0)}to{transform:translate3d(6%,4%,0)}}
 .album::after{content:"";position:absolute;top:8%;left:82%;width:110px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,#2463ad,rgba(91,147,214,.55) 25%,transparent);filter:drop-shadow(0 0 4px rgba(91,147,214,.9));opacity:0;animation:meteor 14s linear 2s infinite}
 @keyframes meteor{0%{top:8%;left:82%;opacity:0;transform:rotate(-30deg) translateX(0)}1%{opacity:.9}7%{top:8%;left:82%;opacity:0;transform:rotate(-30deg) translateX(-420px)}7.1%,49.9%{opacity:0}50%{top:28%;left:30%;opacity:0;transform:rotate(-30deg) translateX(0)}51%{opacity:.8}57%,100%{top:28%;left:30%;opacity:0;transform:rotate(-30deg) translateX(-360px)}}
 @media(prefers-reduced-motion:reduce){.album,.album::before{animation:none}.album::after{display:none}}
@@ -342,13 +341,11 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
   <small>Made with love for our wedding day</small>
 </footer>
 
-<audio id="bgm" src="./audio01.mp3" loop preload="metadata" playsinline></audio>
+<audio id="bgm" src="./audio01.mp3" loop preload="none" playsinline></audio>
 <div class="music">
   <button class="mbtn muted" id="musicBtn" type="button" aria-label="Bật/tắt nhạc"><img src="./dianhac.webp" alt="" width="68" height="68"></button>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -429,7 +426,6 @@ tick(); setInterval(tick, 1000);
   };
   const form = $('rsvpForm'), status = $('status'), wall = $('wall'), empty = $('empty'), send = $('send');
   let ref = null, count = 0;
-  if (typeof firebase !== 'undefined'){ firebase.initializeApp(CONFIG); ref = firebase.database().ref('wishes'); }
 
   const fmt = ts => { const d = new Date(ts), p = n => String(n).padStart(2,'0'); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} · ${p(d.getHours())}:${p(d.getMinutes())}`; };
   const say = (msg, cls) => { status.textContent = msg; status.className = 'status ' + (cls || ''); };
@@ -446,12 +442,25 @@ tick(); setInterval(tick, 1000);
     wall.prepend(el);                                   // lời chúc mới nhất nằm trên cùng
   }
 
-  if (ref) ref.orderByChild('time').limitToLast(60).on('child_added', s => { const w = s.val(); addStamp(w.name, w.message, w.time); });
+  const addScript = name => new Promise((ok, no) => {
+    const t = document.createElement('script');
+    t.src = 'https://www.gstatic.com/firebasejs/10.12.2/' + name + '.js'; t.onload = ok; t.onerror = no;
+    document.head.appendChild(t);
+  });
+  const ready = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, {once:true}))
+    .then(() => addScript('firebase-app-compat'))
+    .then(() => addScript('firebase-database-compat'))
+    .then(() => {
+      firebase.initializeApp(CONFIG); ref = firebase.database().ref('wishes');
+      ref.orderByChild('time').limitToLast(60).on('child_added', s => { const w = s.val(); addStamp(w.name, w.message, w.time); });
+    })
+    .catch(() => console.warn('Không kết nối được Firebase'));
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = $('fullName').value.trim(), message = $('message').value.trim();
     if (!name) return say('Vui lòng điền họ và tên.', 'err');
+    if (!ref){ send.disabled = true; say('Đang kết nối...'); await ready; send.disabled = false; }
     if (!ref){ addStamp(name, message); form.reset(); return say('Chưa kết nối được máy chủ, lời chúc chỉ hiện trên máy này.', 'err'); }
     send.disabled = true; say('Đang gửi...');
     ref.push({name, message, time:Date.now()})
@@ -520,7 +529,7 @@ tick(); setInterval(tick, 1000);
   }
 
   new IntersectionObserver(e => { inView = e[0].isIntersecting; schedule(); }, {threshold:.35}).observe(sec);
-  new IntersectionObserver(e => { if (e[0].isIntersecting && !near){ near = true; render(); } }, {rootMargin:'900px 0px'}).observe(sec);
+  new IntersectionObserver(e => { if (e[0].isIntersecting && !near){ near = true; render(); } }, {rootMargin:'300px 0px'}).observe(sec);
   document.addEventListener('visibilitychange', schedule);
   wrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse'){ hover = true; schedule(); } });
   wrap.addEventListener('pointerleave', () => { hover = false; schedule(); });
@@ -575,7 +584,7 @@ tick(); setInterval(tick, 1000);
 </script>
 <style>
 .sticker{position:fixed;z-index:90;height:clamp(110px,18vh,170px);width:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(13,33,73,.25));will-change:transform,opacity}
-@media(max-width:640px){.sticker{height:clamp(72px,12vh,100px)}}
+@media(max-width:640px){.sticker{height:clamp(72px,12vh,100px);filter:none}}
 </style>
 <img class="sticker" id="sticker" alt="" aria-hidden="true">
 <script>
@@ -604,7 +613,6 @@ tick(); setInterval(tick, 1000);
   ];
   let n = 0, last = -1, timer;
   const pick = len => { let k; do k = Math.random() * len | 0; while (k === last); return last = k; };
-  Array.from({length:13}, (_, i) => i + 1).forEach(k => { new Image().src = './sticker' + k + '.webp'; });
   function show(){
     timer = setTimeout(show, 7000 + Math.random() * 3000);
     if (document.hidden || document.getElementById('intro') || document.querySelector('.lb.open')) return;
@@ -612,8 +620,8 @@ tick(); setInterval(tick, 1000);
     el.getAnimations().forEach(a => a.cancel());
     Object.assign(el.style, {left:'', right:'', top:'', bottom:''}, pos);
     el.src = './sticker' + (n % 13 + 1) + '.webp';
-    el.animate(moves[n % moves.length](x, y), {duration:5000, easing:'ease-in-out', fill:'both'});
-    n++;
+    const k = n++;
+    el.decode().then(() => el.animate(moves[k % moves.length](x, y), {duration:5000, easing:'ease-in-out', fill:'both'})).catch(() => {});
   }
   timer = setTimeout(show, 2500);
 })();
