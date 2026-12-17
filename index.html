@@ -216,6 +216,7 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:1}.js .hero-bg img{transition:none}
+  .mbtn img{animation-duration:5s!important;animation-iteration-count:infinite!important}
 }
 /* nền chuyển động + sao băng */
 .album{background:var(--cream-100)}
@@ -238,7 +239,6 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
 .mbtn.playing img{animation-play-state:running}
 .mbtn.muted img{filter:grayscale(.7) brightness(.85)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.mbtn img{animation:none}}
 </style>
 </head>
 <body class="lock">
