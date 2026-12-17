@@ -590,7 +590,7 @@ tick(); setInterval(tick, 1000);
 /* sticker: đổi hình, vị trí và kiểu chuyển động */
 (() => {
   const el = document.getElementById('sticker');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return;
+  if (!el.animate) return;
   const top = 'calc(84px + env(safe-area-inset-top, 0px))', low = 'calc(14px + env(safe-area-inset-bottom, 0px))';
   const spots = [   // [vị trí, hướng đi vào X, Y]
     [{left:'4px', bottom:low}, -1, 0], [{right:'4px', top:'42%'}, 1, 0], [{left:'4px', top}, -1, 0],
