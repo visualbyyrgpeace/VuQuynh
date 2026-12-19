@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vũ Nguyễn &amp; Như Quỳnh</title>
-<meta name="description" content="Thiệp mời cưới của Vũ Nguyễn &amp; Như Quỳnh — 12.01.2027">
+<meta name="description" content="Thiệp mời cưới của Vũ Nguyễn &amp; Như Quỳnh — Nhà gái 10.01.2027 · Nhà trai 12.01.2027">
 <meta name="theme-color" content="#14305f">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./favicon.png">
@@ -68,11 +68,16 @@ section{padding:clamp(72px,11vw,120px) 24px;scroll-margin-top:56px}
 .hero-inner{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;
   padding:calc(66px + env(safe-area-inset-top)) 24px calc(84px + env(safe-area-inset-bottom));text-shadow:0 1px 14px rgba(5,15,38,.55)}
 .hero-top,.hero-bottom{display:flex;flex-direction:column;align-items:center}
-.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:0;animation:rise 1.1s var(--ease) forwards}
+.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-dates,.hero-place,.hero-cdnote,.countdown){opacity:0;animation:rise 1.1s var(--ease) forwards}
 .hero-eyebrow{font:400 clamp(20px,5.2vw,26px) var(--script);color:var(--gold-300);margin:0 0 4px;animation-delay:.15s!important}
 .hero-logo{width:min(58vw,280px);animation-delay:.35s!important}
 .hero-logo img{width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(5,15,38,.6))}
 .hero-date{margin:0 0 2px;font-size:clamp(19px,5.4vw,24px);letter-spacing:.24em;color:var(--cream-50);animation-delay:.6s!important}
+.hero-dates{display:flex;flex-direction:column;gap:10px;margin:0 0 4px;animation-delay:.6s!important}
+.hero-dates .hero-date{margin:0;opacity:1;animation:none}
+.hero-row{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero-who{font-size:clamp(12px,3.2vw,14px);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-300)}
+.hero-cdnote{margin:0 0 12px;font-size:clamp(12px,3.2vw,14px);letter-spacing:.14em;color:var(--gold-300)}
 .hero-place{margin:0 0 26px;font-size:clamp(16px,4.2vw,19px);color:var(--cream-50);animation-delay:.75s!important}
 .countdown{display:grid;grid-template-columns:repeat(4,minmax(60px,92px));gap:clamp(4px,3vw,24px);animation-delay:.95s!important}
 .countdown div{text-align:center}
@@ -86,7 +91,9 @@ section{padding:clamp(72px,11vw,120px) 24px;scroll-margin-top:56px}
   .hero-top,.hero-bottom{align-items:flex-start;width:min(25.5vw,480px)}
   .hero-eyebrow{font-size:clamp(22px,2.2vw,30px);margin-bottom:8px}
   .hero-logo{width:100%}
-  .hero-date{margin:30px 0 4px;font-size:clamp(18px,1.6vw,24px)}
+  .hero-dates{margin:30px 0 4px;gap:12px}
+  .hero-dates .hero-date{font-size:clamp(18px,1.6vw,24px)}
+  .hero-row{align-items:flex-start}
   .hero-place{margin-bottom:34px;font-size:clamp(15px,1.2vw,19px)}
   .countdown{gap:clamp(6px,1vw,20px);grid-template-columns:repeat(4,minmax(56px,84px))}
   .countdown div{text-align:left}
@@ -215,7 +222,7 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js .reveal{opacity:1;transform:none}.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-date,.hero-place,.countdown){opacity:1}.js .hero-bg img{transition:none}
+  .js .reveal{opacity:1;transform:none}.hero-inner :is(.hero-eyebrow,.hero-logo,.hero-dates,.hero-place,.hero-cdnote,.countdown){opacity:1}.js .hero-bg img{transition:none}
   .mbtn img{animation-duration:5s!important;animation-iteration-count:infinite!important}
 }
 /* nền chuyển động + sao băng */
@@ -267,9 +274,13 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
       <div class="hero-logo"><img src="./logo.png" alt="Vũ Nguyễn &amp; Như Quỳnh"></div>
     </div>
     <div class="hero-bottom">
-      <p class="hero-date">12 . 01 . 2027</p>
+      <div class="hero-dates">
+        <div class="hero-row"><span class="hero-who">Nhà gái</span><p class="hero-date">10 . 01 . 2027</p></div>
+        <div class="hero-row"><span class="hero-who">Nhà trai</span><p class="hero-date">12 . 01 . 2027</p></div>
+      </div>
       <p class="hero-place">Cát Tiên, Lâm Đồng</p>
-      <div class="countdown" aria-label="Đếm ngược đến ngày cưới">
+      <p class="hero-cdnote">Đếm ngược đến lễ cưới nhà gái</p>
+      <div class="countdown" aria-label="Đếm ngược đến ngày cưới nhà gái">
         <div><span class="num" id="cd-d">00</span><span class="lbl">Ngày</span></div>
         <div><span class="num" id="cd-h">00</span><span class="lbl">Giờ</span></div>
         <div><span class="num" id="cd-m">00</span><span class="lbl">Phút</span></div>
@@ -308,8 +319,8 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
   <div class="inner wide">
     <p class="kicker reveal" style="margin-bottom:36px">Thông tin lễ cưới</p>
     <div class="cards">
-      <div class="card reveal"><span class="tag">Nhà trai</span><h3>Địa điểm tổ chức</h3><p>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/4WPQturNabsKksiJ7" target="_blank" rel="noopener">Xem bản đồ</a></div>
-      <div class="card reveal"><span class="tag">Nhà gái</span><h3>Địa điểm tổ chức</h3><p>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/1SqD6iwSHtQEvNzMA" target="_blank" rel="noopener">Xem bản đồ</a></div>
+      <div class="card reveal"><span class="tag">Nhà gái</span><h3>Địa điểm tổ chức</h3><p><b>10.01.2027</b><br>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/1SqD6iwSHtQEvNzMA" target="_blank" rel="noopener">Xem bản đồ</a></div>
+      <div class="card reveal"><span class="tag">Nhà trai</span><h3>Địa điểm tổ chức</h3><p><b>12.01.2027</b><br>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/4WPQturNabsKksiJ7" target="_blank" rel="noopener">Xem bản đồ</a></div>
     </div>
     <p class="kicker reveal">Lịch trình</p>
     <ol class="timeline reveal">
@@ -337,7 +348,7 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
 
 <footer>
   <img class="mono" src="./logovq.png" alt="Vũ Nguyễn &amp; Như Quỳnh">
-  <p class="names">VŨ NGUYỄN &amp; NHƯ QUỲNH<br>12.01.2027</p>
+  <p class="names">VŨ NGUYỄN &amp; NHƯ QUỲNH<br>10.01 &amp; 12.01.2027</p>
   <small>Made with love for our wedding day</small>
 </footer>
 
@@ -362,7 +373,7 @@ if ('IntersectionObserver' in window){
 } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 
 /* ---------- Đếm ngược ---------- */
-const WEDDING = new Date('2027-01-12T15:00:00+07:00').getTime();
+const WEDDING = new Date('2027-01-10T10:30:00+07:00').getTime();   // đếm ngược tới lễ nhà gái (10.01.2027)
 const cd = {d:$('cd-d'), h:$('cd-h'), m:$('cd-m'), s:$('cd-s')}, pad = n => String(n).padStart(2,'0');
 function tick(){
   const t = Math.max(0, WEDDING - Date.now());
@@ -483,7 +494,7 @@ tick(); setInterval(tick, 1000);
     'R0v8G8R8/31.jpg','43w005L8/31.jpg','LXCrJTjz/4.jpg','gJSfxD35/4.jpg',
     '6q8FnvhD/6.jpg','mZnvRmbn/7.jpg','SRH3rxTj/8.jpg','Fzw8ZHWF/9.jpg'
   ];
-  const TITLE = 'Vũ & Quỳnh', TAG = '12 . 01 . 2027', AUTOPLAY_MS = 3200;
+  const TITLE = 'Vũ & Quỳnh', TAG = '10 . 01 · 12 . 01 . 2027', AUTOPLAY_MS = 3200;
   const OVERRIDE = {};   // riêng cho từng ảnh (số thứ tự từ 0)
 
   const photos = LINKS.map((s, i) => ({src:/^https?:/.test(s) ? s : BASE + s, title:TITLE, tag:TAG, ...OVERRIDE[i]}));
