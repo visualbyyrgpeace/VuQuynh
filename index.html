@@ -124,7 +124,7 @@ section{padding:clamp(72px,11vw,120px) 24px;scroll-margin-top:56px}
 .pcard-title{order:1;margin:10px 0 0;text-align:center;font:400 27px/1.25 var(--script);color:var(--pine-900)}
 .pcard-photo{position:relative;flex:1;min-height:0;margin:0;border-radius:8px;overflow:hidden;background:var(--cream-200)}
 .pcard-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none;-webkit-user-drag:none}
-.pcard-pill{order:2;margin:2px 0 12px;text-align:center;font-size:12px;letter-spacing:.22em;color:var(--ink-2)}
+.pcard-pill{order:2;margin:2px 0 12px;min-height:0;text-align:center;font-size:12px;letter-spacing:.22em;color:var(--ink-2)}
 
 
 .ibtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold-500);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .25s,color .25s,transform .25s}
@@ -150,9 +150,22 @@ section{padding:clamp(72px,11vw,120px) 24px;scroll-margin-top:56px}
 .details{background:var(--cream-200)}
 .cards{display:grid;gap:22px;margin-bottom:64px}
 @media(min-width:680px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--cream-50);border:1px solid rgba(91,147,214,.35);border-radius:12px;padding:38px 28px;text-align:center}
+.card{background:var(--cream-50);border:1px solid rgba(91,147,214,.35);border-radius:12px;padding:38px 28px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .tag{display:block;font:400 25px/1.25 var(--script);color:var(--clay);margin-bottom:6px}
 .card h3{margin:0 0 12px;font-size:18px;font-weight:500;letter-spacing:.08em}
+.cdate{display:flex;flex-direction:column;align-items:center;gap:10px;margin:2px 0 22px}
+.cd-wd{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-700)}
+.cd-main{display:flex;align-items:center;gap:16px}
+.cd-day{font-size:64px;line-height:1;font-weight:500;color:var(--pine-900);font-variant-numeric:tabular-nums}
+.cd-rule{width:1px;align-self:stretch;background:linear-gradient(transparent,var(--gold-500),transparent)}
+.cd-my{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left}
+.cd-my span:first-child{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.cd-my span:last-child{font-size:15px;letter-spacing:.24em;color:var(--ink-2)}
+.family{align-self:stretch;flex:1;margin:0 0 22px;padding:18px 0 4px;border-top:1px solid rgba(91,147,214,.22);display:grid;gap:12px;align-content:center;justify-items:center}
+.card .family p{margin:0}
+.fam-line{display:flex;flex-direction:column;gap:1px}
+.fam-role{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);opacity:.5}
+.fam-name{font-size:17px;line-height:1.4;color:var(--ink-2)}
 .card p{margin:0 0 24px;color:var(--ink-2);font-size:18px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--gold-700);border-radius:99px;font:500 16px var(--serif);letter-spacing:.08em;text-decoration:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
 .btn:hover{background:var(--pine-900);border-color:var(--pine-900);color:var(--cream-50)}
@@ -318,8 +331,8 @@ footer small{font-size:14px;color:rgba(20,35,61,.6)}
   <div class="inner wide">
     <p class="kicker reveal" style="margin-bottom:36px">Thông tin lễ cưới</p>
     <div class="cards">
-      <div class="card reveal"><span class="tag">Nhà gái</span><h3>Địa điểm tổ chức</h3><p><b>10.01.2027</b><br>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/1SqD6iwSHtQEvNzMA" target="_blank" rel="noopener">Xem bản đồ</a></div>
-      <div class="card reveal"><span class="tag">Nhà trai</span><h3>Địa điểm tổ chức</h3><p><b>12.01.2027</b><br>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/4WPQturNabsKksiJ7" target="_blank" rel="noopener">Xem bản đồ</a></div>
+      <div class="card reveal"><span class="tag">Nhà gái</span><div class="cdate"><span class="cd-wd">Chủ nhật</span><div class="cd-main"><span class="cd-day">10</span><span class="cd-rule"></span><span class="cd-my"><span>Tháng 01</span><span>2027</span></span></div></div><div class="family"><p class="fam-line"><span class="fam-role">Bố</span><span class="fam-name">Nguyễn Chí Thanh</span></p><p class="fam-line"><span class="fam-role">Mẹ</span><span class="fam-name">Đào Kim Tho</span></p><p class="fam-line"><span class="fam-role">Mẹ</span><span class="fam-name">Trần Thị Mai</span></p></div><h3>Địa điểm tổ chức</h3><p>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/1SqD6iwSHtQEvNzMA" target="_blank" rel="noopener">Xem bản đồ</a></div>
+      <div class="card reveal"><span class="tag">Nhà trai</span><div class="cdate"><span class="cd-wd">Thứ ba</span><div class="cd-main"><span class="cd-day">12</span><span class="cd-rule"></span><span class="cd-my"><span>Tháng 01</span><span>2027</span></span></div></div><div class="family"><p class="fam-line"><span class="fam-role">Bố</span><span class="fam-name">Nguyễn Trung Kiên</span></p><p class="fam-line"><span class="fam-role">Mẹ</span><span class="fam-name">Vũ Thị Cúc</span></p></div><h3>Địa điểm tổ chức</h3><p>Cát Tiên<br>Lâm Đồng</p><a class="btn" href="https://maps.app.goo.gl/4WPQturNabsKksiJ7" target="_blank" rel="noopener">Xem bản đồ</a></div>
     </div>
     <p class="kicker reveal">Lịch trình</p>
     <ol class="timeline reveal">
@@ -493,7 +506,7 @@ tick(); setInterval(tick, 1000);
     'R0v8G8R8/31.jpg','43w005L8/31.jpg','LXCrJTjz/4.jpg','gJSfxD35/4.jpg',
     '6q8FnvhD/6.jpg','mZnvRmbn/7.jpg','SRH3rxTj/8.jpg','Fzw8ZHWF/9.jpg'
   ];
-  const TITLE = 'Vũ & Quỳnh', TAG = '10 . 01 · 12 . 01 . 2027', AUTOPLAY_MS = 3200;
+  const TITLE = 'Vũ & Quỳnh', TAG = '', AUTOPLAY_MS = 3200;
   const OVERRIDE = {};   // riêng cho từng ảnh (số thứ tự từ 0)
 
   const photos = LINKS.map((s, i) => ({src:/^https?:/.test(s) ? s : BASE + s, title:TITLE, tag:TAG, ...OVERRIDE[i]}));
